@@ -6,8 +6,16 @@ using System.Threading.Tasks;
 
 namespace Ecommerce.Models
 {
-    internal class Order
+    public class Order
     {
+        public Order() { }
+        public Order(string name )
+        {
+            Name = name;
+            products = new List<Product>();
+            crateAt = DateTime.Now;
+            updateAt = DateTime.Now;
+        }
         public int Id { get; set; }
         public string Name { get; set; }
 
@@ -33,8 +41,11 @@ namespace Ecommerce.Models
                 Console.WriteLine($"{++i}.Product with name {item.Name} with Id {item.Id} with price {item.price} ");
             }
             Console.WriteLine($"Total Price : {totalToPay}");
-            Console.WriteLine($"Your dicount : {DisCount.getdiscount(customer.type)}");
-            Console.WriteLine($"your final  Total after discount is : {totalToPay- totalToPay* DisCount.getdiscount(customer.type)}");
+            if (customer.type == CustomerType.Normal)
+            {
+                Console.WriteLine($"Your dicount : {DisCount.getdiscount(customer.type)}");
+            }
+            Console.WriteLine($"your final  Total after discount is : {totalToPay-( totalToPay* DisCount.getdiscount(customer.type))}");
 
         }
 
