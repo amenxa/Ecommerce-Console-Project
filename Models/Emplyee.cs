@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Ecommerce.Models
 {
-    internal class Emplyee : User
+    public class Emplyee : User
     {
         public int salary {  get; set; }
         public override Role access()

@@ -6,8 +6,12 @@ using System.Threading.Tasks;
 
 namespace Ecommerce.Models
 {
-    internal class Product
+    public class Product
     {
+        public Product()
+        {
+            
+        }
         public static int idcount = 0; 
         public Product(string Name ,double price , int quantity ) { 
             this.Name = Name;
@@ -16,6 +20,7 @@ namespace Ecommerce.Models
             this.CreatAt = DateTime.Now;
             Id = ++idcount;
         }
+
 
         public DateTime CreatAt { get; set; }
         public int Id { get; set; }

@@ -25,14 +25,17 @@ namespace Ecommerce
             return 0.20;
         }
     }
-    internal class DisCount
+    public class DisCount
     {
         public static double getdiscount(CustomerType customerType)
         {
             if (customerType == CustomerType.Normal)
-                return 0.20;
+                return new NormalDiscount().getdiscount();
+            else if (customerType == CustomerType.Vip)
+                return new VipDiscount().getdiscount();
             else
-                return 0.30;
+                return 0.0;
         }
+
     }
 }
