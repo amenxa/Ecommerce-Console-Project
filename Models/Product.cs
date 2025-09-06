@@ -17,14 +17,22 @@ namespace Ecommerce.Models
             Id = ++idcount;
         }
 
-        public DateTime CreatAt { get; set; }
+        p public Product(String Name, double price, int qauntity, String Description, String category)
+        {
+            this.Name = Name;
+            this.price = price;
+            this.quantity = qauntity;
+            this.creatAT = DateTime.Now;
+            Id = idcount++;
+            this.category = category;
+            this.Description = Description;
+        }
+        public DateTime creatAT { get; set; }
+        public string category { get; set; }
+        public int quantity { get; set; }
         public int Id { get; set; }
         public string Name { get; set; }
-
-        public int quantity { get; set; }
         public string Description { get; set; }
-
-        public string category { get; set; }
         public double price { get; set; }
 
     }

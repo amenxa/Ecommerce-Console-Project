@@ -6,30 +6,34 @@ using System.Threading.Tasks;
 
 namespace Ecommerce.Models
 {
-    public enum CustomerType {Normal , Vip }
-    internal class Customer : User
+    public enum CustomerType { Normal, Vip }
+    iinternal class Customer : user
     {
         public static int idcount = 1;
-        public Customer(CustomerType customerType = CustomerType.Normal) 
+        public Customer(CustomerType customerType = CustomerType.Normal)
         {
             type = customerType;
-            createAt = DateTime.Now;
+            creatAt = DateTime.Now;
             idcount *= 3352;
-            idcount %= 1800;
-            Id= idcount;
-            orders = new List<Order>();
+            idcount %= 1000;
+            Id = idcount;
+            orders = new List<Order>(); //اذا بدنا نتعامل مع اي اوردر بنعمل ليست اوف اردر هو ما في جواه ليست اوبجيكت على شان نتعامل معاه مفروض يكون في ريفرنس فاعطيناه ريفرنس نشتغل معاه 
+
         }
-        public string visaInfo { get; set; }    
-        
-        DateTime createAt { get; set; }
 
-        List<Order> orders { get; set; }
+        public string visainfo { get; set; }
+        DateTime creatAt { get; set; }
 
+        public List<Order> orders { get; set; }
         public CustomerType type { get; set; }
+
+
 
         public override Role access()
         {
             return Role.Customer;
         }
+
     }
+}
 }

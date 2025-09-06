@@ -8,33 +8,52 @@ namespace Ecommerce.Models
 {
     internal class Order
     {
+        using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace eccomese.models
+{
+    internal class Order
+    {
         public int Id { get; set; }
         public string Name { get; set; }
-
         public string Description { get; set; }
 
         public Customer customer { get; set; }
 
-        public DateTime crateAt { get; set; }
-
-        public DateTime updateAt { get; set; }
-
+        public DateTime creatAt { get; set; }
+        public DateTime updatedAt { get; set; }
         public List<Product> products { get; set; }
-        // !!!!!!!
-        
-        public void getBill()
+        // single !!!! solide 
+        /*public static  double getdiscount (CustomerType customerType)
         {
-            Console.WriteLine($"the Bill for Customer {customer.Name}   : ");
+            if (customerType == CustomerType.Normal)
+                return 0.20;
+            else 
+                return 0.30;
+        }*/
+        public void getBall()
+        {
+            Console.WriteLine($"the Bill for Customer{customer.Name}      :  ");
             int i = 0;
-            double totalToPay = 0; 
-            foreach (var item in products) 
+            double TotalToBay = 0;
+            foreach (var item in products)
             {
-                totalToPay += item.price;
-                Console.WriteLine($"{++i}.Product with name {item.Name} with Id {item.Id} with price {item.price} ");
+                TotalToBay += item.price;
+                Console.WriteLine($"{++i}.Product with name {item.Name} with id {item.Id} with price {item.price} ");
             }
-            Console.WriteLine($"Total Price : {totalToPay}");
-            Console.WriteLine($"Your dicount : {DisCount.getdiscount(customer.type)}");
-            Console.WriteLine($"your final  Total after discount is : {totalToPay- totalToPay* DisCount.getdiscount(customer.type)}");
+            Console.WriteLine($"Total price {TotalToBay} ");
+          
+            Console.WriteLine($"Your discount {Discount.getdiscount(customer.type)} ");
+
+            Console.WriteLine($"Your final Total after discount is : {TotalToBay - TotalToBay*Discount.getdiscount(customer.type)}"); 
+        }
+    
+    }
+}
 
         }
 
