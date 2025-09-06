@@ -12,11 +12,31 @@ namespace Ecommerce.Services
        private List<Customer> customers = new List<Customer>();
 
 
-        public void addCustomer(Customer customer)
+        public void AddCustomer(Customer customer)
         {
-            this.customers.Add(customer);
-           // console.WriteLine($"a customer {customer} has been added");
+            foreach (var c in customers)
+            {
+                if (c.Id == customer.Id)
+                {
+                    Console.WriteLine("the customer already exists");
+                    return;
+                }
+
+                if (c.Email == customer.Email)
+                {
+                    Console.WriteLine("the customer email already exists");
+                    return;
+                }
+               
+            }
+
+            customers.Add(customer);
+            Console.WriteLine("the customer added successfully");
+                
         }
+
+        public List<Customer> GetAllCustomers() {  return customers; }
+         
 
 
 
