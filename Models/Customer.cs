@@ -10,6 +10,14 @@ namespace Ecommerce.Models
     internal class Customer : User
     {
         public static int idcount = 1;
+
+        public Customer(string email , string password , string name) 
+        
+        { 
+        this.Email = email;
+            this .Password = password;  
+            this .Name = name;
+        }
         public Customer(CustomerType customerType = CustomerType.Normal) 
         {
             type = customerType;
@@ -23,7 +31,7 @@ namespace Ecommerce.Models
         
         DateTime createAt { get; set; }
 
-        List<Order> orders { get; set; }
+       public List<Order> orders { get; set; }
 
         public CustomerType type { get; set; }
 
