@@ -8,8 +8,9 @@ namespace Ecommerce.Models
 {
     internal class Product
     {
-        public static int idcount = 0; 
-        public Product(string Name ,double price , int quantity ) { 
+        public static int idcount = 0;
+        public Product(string Name, double price, int quantity)
+        {
             this.Name = Name;
             this.price = price;
             this.quantity = quantity;
@@ -20,12 +21,9 @@ namespace Ecommerce.Models
         public DateTime CreatAt { get; set; }
         public int Id { get; set; }
         public string Name { get; set; }
-
         public int quantity { get; set; }
         public string Description { get; set; }
-
         public string category { get; set; }
         public double price { get; set; }
-
     }
 }

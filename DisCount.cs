@@ -9,10 +9,10 @@ namespace Ecommerce
 {
     interface Idiscount
     {
-        public  double getdiscount();
+        public double getdiscount();
     }
-
-    public class VipDiscount :Idiscount {
+    public class VipDiscount : Idiscount
+    {
         public double getdiscount()
         {
             return 0.30;
@@ -27,12 +27,9 @@ namespace Ecommerce
     }
     internal class DisCount
     {
-        public static double getdiscount(CustomerType customerType)
+        public double getdiscount(Idiscount d)
         {
-            if (customerType == CustomerType.Normal)
-                return 0.20;
-            else
-                return 0.30;
+            return d.getdiscount();
         }
     }
 }

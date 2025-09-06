@@ -6,13 +6,12 @@ using System.Threading.Tasks;
 
 namespace Ecommerce.Models
 {
-    internal class Emplyee : User
+    internal class Employee : User
     {
-        public int salary {  get; set; }
+        public int salary { get; set; }
         public override Role access()
         {
-            return Role.Emplyee;
+            return Role.Employee;
         }
-
     }
 }
