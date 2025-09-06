@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+using Ecommerce;
 namespace Ecommerce.Models
 {
     internal class Order
@@ -24,6 +24,19 @@ namespace Ecommerce.Models
         
         public void getBill()
         {
+
+
+            Idiscount discount;
+
+            if (customer.type == CustomerType.Vip)
+                discount = new VipDiscount();
+            else
+                discount = new NormalDiscount();
+
+            double d = discount.getdiscount();
+
+
+
             Console.WriteLine($"the Bill for Customer {customer.Name}   : ");
             int i = 0;
             double totalToPay = 0; 
@@ -33,8 +46,8 @@ namespace Ecommerce.Models
                 Console.WriteLine($"{++i}.Product with name {item.Name} with Id {item.Id} with price {item.price} ");
             }
             Console.WriteLine($"Total Price : {totalToPay}");
-            Console.WriteLine($"Your dicount : {DisCount.getdiscount(customer.type)}");
-            Console.WriteLine($"your final  Total after discount is : {totalToPay- totalToPay* DisCount.getdiscount(customer.type)}");
+            Console.WriteLine($"Your dicount : {discount.getdiscount()}");
+            Console.WriteLine($"your final  Total after discount is : {totalToPay- totalToPay* discount.getdiscount()}");
 
         }
 

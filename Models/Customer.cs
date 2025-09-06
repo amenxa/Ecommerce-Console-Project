@@ -9,7 +9,10 @@ namespace Ecommerce.Models
     public enum CustomerType {Normal , Vip }
     internal class Customer : User
     {
+
+
         public static int idcount = 1;
+
         public Customer(CustomerType customerType = CustomerType.Normal) 
         {
             type = customerType;
