@@ -9,11 +9,13 @@ namespace Ecommerce.Models
     internal class Product
     {
         public static int idcount = 0; 
-        public Product(string Name ,double price , int quantity ) { 
-            this.Name = Name;
+        public Product(string name ,string discrption ,double price , int quantity , string category ) { 
+            this.Name = name;
             this.price = price;
+            this.Description = discrption;
             this.quantity = quantity;
             this.CreatAt = DateTime.Now;
+            this.category = category;
             Id = ++idcount;
         }
 
