@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 
 namespace Ecommerce.Models
 {
+
+    public enum StateOrder { Completed , Failed , Pending }
     internal class Order
     {
         public int Id { get; set; }
@@ -20,23 +22,9 @@ namespace Ecommerce.Models
         public DateTime updateAt { get; set; }
 
         public List<Product> products { get; set; }
-        // !!!!!!!
         
-        public void getBill()
-        {
-            Console.WriteLine($"the Bill for Customer {customer.Name}   : ");
-            int i = 0;
-            double totalToPay = 0; 
-            foreach (var item in products) 
-            {
-                totalToPay += item.price;
-                Console.WriteLine($"{++i}.Product with name {item.Name} with Id {item.Id} with price {item.price} ");
-            }
-            Console.WriteLine($"Total Price : {totalToPay}");
-            Console.WriteLine($"Your dicount : {DisCount.getdiscount(customer.type)}");
-            Console.WriteLine($"your final  Total after discount is : {totalToPay- totalToPay* DisCount.getdiscount(customer.type)}");
-
-        }
+        public StateOrder stateOrder { get; set; }
+       
 
     }
 }

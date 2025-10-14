@@ -6,30 +6,45 @@ using System.Threading.Tasks;
 
 namespace Ecommerce.Models
 {
-    public enum CustomerType {Normal , Vip }
     internal class Customer : User
     {
         public static int idcount = 1;
-        public Customer(CustomerType customerType = CustomerType.Normal) 
+        public Customer() 
         {
-            type = customerType;
             createAt = DateTime.Now;
             idcount *= 3352;
             idcount %= 1800;
             Id= idcount;
             orders = new List<Order>();
         }
-        public string visaInfo { get; set; }    
+        public CardInformation cardInformation { get; set; }    
         
-        DateTime createAt { get; set; }
+       public DateTime createAt { get; set; }
 
-        List<Order> orders { get; set; }
+        public List<Order> orders { get; set; }
 
-        public CustomerType type { get; set; }
+        public string dateOfBirth { get; set; }
+
 
         public override Role access()
         {
             return Role.Customer;
         }
+    }
+
+    public class CardInformation
+    {
+        public string holderName;
+public string numberCard    ;
+public string typeOfCard    ;
+public string expairDate    ;
+        public int cvvNumber;
+
+
+
+
+
+
+
     }
 }
